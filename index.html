@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ma'am</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Page 1: Floating Hearts -->
+    <div id="page1" class="page active">
+        <div class="page1-hearts-container"></div>
+        <div class="content">
+            <h1 class="main-title">Happy Birthday, Madam Ji</h1>
+            <button class="next-btn" onclick="nextPage()">✨ Continue ✨</button>
+        </div>
+        <div class="likes-section">
+            <div class="heart-icon">🤍</div>
+            <span class="likes-text">Likes</span>
+        </div>
+    </div>
+
+
+
+    <!-- Page 2: Custom Message with Characters -->
+    <div id="page2" class="page">
+        <div class="characters-container">
+            <div class="character char1">🎈</div>
+            <div class="character char2">🎁</div>
+            <div class="character char3">🌸</div>
+            <div class="character char4">🦋</div>
+        </div>
+        <div class="content">
+            <h2 class="page-title">A Special Day for a Special Person</h2>
+            <p class="custom-message">
+                Today is all about celebrating you! Your kindness, wisdom, and beautiful spirit
+                light up every room you enter. May this new year bring you endless joy,
+                wonderful adventures, and all the happiness your heart can hold.
+            </p>
+            <button class="next-btn" onclick="nextPage()">🎉 Let's Celebrate! 🎉</button>
+        </div>
+    </div>
+
+    <!-- Page 3: Firecracker Effects with Candle -->
+    <div id="page3" class="page">
+        <div class="fireworks-container"></div>
+        <div class="falling-elements">
+            <div class="hearts-container"></div>
+            <div class="flowers-container"></div>
+        </div>
+        <div class="content">
+            <h1 class="celebration-title">Happy Birthday Ma'am!</h1>
+            <p class="celebration-text">Let the celebrations begin!</p>
+            <button class="next-btn" onclick="nextPage()">🎂 Time for Cake! 🎂</button>
+        </div>
+    </div>
+
+    <!-- Page 4: Cake with Candle -->
+    <div id="page4" class="page">
+        <div class="confetti-container"></div>
+        <div class="content">
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="cake-layer layer3"></div>
+                    <div class="cake-layer layer2"></div>
+                    <div class="cake-layer layer1"></div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+            </div>
+            <h2 class="cake-title">Let's Cut the Cake!</h2>
+            <p class="cake-text">Make a wish and blow out the candle!</p>
+            <button class="next-btn" onclick="nextPage()">🌹 Here is a Surprise for You! 🌹</button>
+        </div>
+    </div>
+
+    <!-- Page 5: Final Heartfelt Page -->
+    <div id="page5" class="page">
+        <div class="roses-background"></div>
+        <div class="content">
+            <h2 class="final-title">With Love & Best Wishes</h2>
+            <p class="heartfelt-message">
+                May your birthday be filled with sunshine and smiles, laughter and love.
+                You deserve all the wonderful things life has to offer.
+            </p>
+            <div class="signature">Happy Birthday to You Again! 💖</div>
+            <!-- <button class="restart-btn" onclick="restartJourney()">🔄 Celebrate Again!</button> -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

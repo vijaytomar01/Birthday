@@ -1,0 +1,1135 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+}
+
+.page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.8) rotateY(90deg);
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 1;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1) rotateY(0deg);
+    z-index: 10;
+}
+
+.content {
+    text-align: center;
+    z-index: 10;
+    position: relative;
+}
+
+/* Page 1 Styles - Floating Hearts */
+#page1 {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 30%, #fff0f5 60%, #fce4ec 100%);
+    background-image:
+        radial-gradient(circle at 20% 80%, rgba(255, 182, 193, 0.5) 0%, transparent 60%),
+        radial-gradient(circle at 80% 20%, rgba(255, 192, 203, 0.5) 0%, transparent 60%),
+        radial-gradient(circle at 40% 40%, rgba(255, 182, 193, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 60% 80%, rgba(221, 160, 221, 0.3) 0%, transparent 40%);
+    color: #8e44ad;
+    position: relative;
+}
+
+.main-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: #8e44ad;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+    animation: glow 3s ease-in-out infinite alternate;
+    line-height: 1.2;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+        color: #8e44ad;
+    }
+    to {
+        text-shadow: 2px 2px 20px rgba(255, 255, 255, 1), 0 0 30px rgba(142, 68, 173, 0.5);
+        color: #9b59b6;
+    }
+}
+
+/* Page 1 Hearts Animation */
+.page1-hearts-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.page1-heart {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: float-heart linear infinite;
+    opacity: 0.8;
+    filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.5));
+}
+
+@keyframes float-heart {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Likes Section */
+.likes-section {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #8e44ad;
+    font-size: 0.9rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 15px;
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.heart-icon {
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #e91e63;
+}
+
+.heart-icon:hover {
+    transform: scale(1.3);
+    color: #ff1744;
+}
+
+.likes-text {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    color: #8e44ad;
+}
+
+/* Page 2 Styles - Characters */
+#page2 {
+    background: linear-gradient(135deg, #ffeef8 0%, #f8e8ff 25%, #fff0f5 50%, #fce4ec 75%, #f3e5f5 100%);
+    background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 182, 193, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 85% 85%, rgba(221, 160, 221, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255, 192, 203, 0.3) 0%, transparent 60%),
+        radial-gradient(circle at 30% 70%, rgba(255, 105, 180, 0.2) 0%, transparent 40%);
+}
+
+.characters-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.character {
+    position: absolute;
+    font-size: 3rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.char1 { top: 20%; left: 10%; animation-delay: 0s; }
+.char2 { top: 30%; right: 15%; animation-delay: 0.5s; }
+.char3 { bottom: 25%; left: 20%; animation-delay: 1s; }
+.char4 { bottom: 35%; right: 25%; animation-delay: 1.5s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+.page-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #d63384;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.custom-message {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #495057;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    padding: 0 2rem;
+}
+
+/* Page 3 Styles - Fireworks */
+#page3 {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 25%, #ffd1ff 50%, #ff9a9e 75%, #fecfef 100%);
+    background-image:
+        radial-gradient(circle at 25% 25%, rgba(255, 105, 180, 0.4) 0%, transparent 60%),
+        radial-gradient(circle at 75% 75%, rgba(255, 182, 193, 0.4) 0%, transparent 60%),
+        radial-gradient(circle at 50% 10%, rgba(221, 160, 221, 0.3) 0%, transparent 50%);
+    color: white;
+}
+
+.fireworks-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.firework {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    animation: explode 2s ease-out infinite;
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+.celebration-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+    animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.celebration-text {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Page 3 ONLY - Candle Styles */
+.page3-candle-section {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    text-align: center;
+    z-index: 15;
+}
+
+.page3-candle {
+    cursor: pointer;
+    position: relative;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.page3-candle:hover {
+    transform: scale(1.1);
+}
+
+.page3-candle-body {
+    width: 16px;
+    height: 50px;
+    background: linear-gradient(45deg, #f39c12, #e67e22);
+    border-radius: 8px;
+    margin: 0 auto;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.page3-candle-flame {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 20px;
+    background: radial-gradient(circle, #ff6b35, #f7931e, #ffcc02);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flicker 0.5s ease-in-out infinite alternate;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(255, 165, 0, 0.5);
+}
+
+.page3-candle-flame.off {
+    opacity: 0;
+    transform: translateX(-50%) scale(0);
+    animation: none;
+}
+
+.page3-candle-instruction {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 8px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Hearts and Flowers for Page 3 */
+.hearts-container, .flowers-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.heart, .flower {
+    position: absolute;
+    animation: fall linear infinite;
+}
+
+.heart {
+    color: #ff69b4;
+    font-size: 1.5rem;
+}
+
+/* Page 4 Styles - Cake */
+#page4 {
+    background: linear-gradient(135deg, #ffeef8 0%, #f8e8ff 25%, #fff0f5 50%, #fce4ec 75%, #f3e5f5 100%);
+    background-image:
+        radial-gradient(circle at 30% 70%, rgba(255, 182, 193, 0.5) 0%, transparent 70%),
+        radial-gradient(circle at 70% 30%, rgba(221, 160, 221, 0.5) 0%, transparent 70%),
+        radial-gradient(circle at 50% 20%, rgba(255, 192, 203, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 20% 50%, rgba(255, 105, 180, 0.3) 0%, transparent 40%);
+    color: #8e44ad;
+}
+
+.cake-container {
+    margin-bottom: 2rem;
+}
+
+.cake {
+    position: relative;
+    margin: 0 auto;
+    width: 200px;
+    height: 150px;
+}
+
+.cake-layer {
+    position: absolute;
+    border-radius: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.layer1 {
+    bottom: 0;
+    width: 180px;
+    height: 60px;
+    background: linear-gradient(45deg, #8e44ad, #9b59b6);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.layer2 {
+    bottom: 50px;
+    width: 140px;
+    height: 50px;
+    background: linear-gradient(45deg, #e74c3c, #f39c12);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.layer3 {
+    bottom: 90px;
+    width: 100px;
+    height: 40px;
+    background: linear-gradient(45deg, #f39c12, #f1c40f);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.candle {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 30px;
+    background: #f39c12;
+    border-radius: 4px;
+}
+
+.flame {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 15px;
+    background: radial-gradient(circle, #ff6b35, #f7931e, #ffcc02);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flicker 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+    0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+    100% { transform: translateX(-50%) scale(1.1) rotate(2deg); }
+}
+
+.cake-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #8e44ad;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cake-text {
+    font-size: 1.3rem;
+    color: #2d3436;
+    margin-bottom: 2rem;
+}
+
+/* Page 5 Styles - Final Page */
+#page5 {
+    background: linear-gradient(135deg, #ffeef8 0%, #f8e8ff 20%, #fff0f5 40%, #fce4ec 60%, #f3e5f5 80%, #e8d5ff 100%);
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(255, 182, 193, 0.4) 0%, transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(221, 160, 221, 0.4) 0%, transparent 60%),
+        radial-gradient(circle at 50% 50%, rgba(255, 192, 203, 0.3) 0%, transparent 70%),
+        radial-gradient(circle at 10% 90%, rgba(255, 105, 180, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 90% 10%, rgba(186, 85, 211, 0.3) 0%, transparent 50%);
+    color: #8e44ad;
+}
+
+.roses-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 20%, rgba(255, 182, 193, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 192, 203, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 60%, rgba(255, 182, 193, 0.2) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.photo-frame {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 2rem;
+    border: 8px solid #d63384;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.photo-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #ffeaa7, #fab1a0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: #2d3436;
+    text-align: center;
+    padding: 1rem;
+}
+
+.final-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: #d63384;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.heartfelt-message {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #495057;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    padding: 0 2rem;
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: #e91e63;
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Button Styles */
+.next-btn, .restart-btn {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.next-btn:hover, .restart-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.restart-btn {
+    background: linear-gradient(45deg, #6c5ce7, #a29bfe);
+}
+
+/* Confetti Animation for Page 4 */
+.confetti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: confetti-fall 3s linear infinite;
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Fireworks Animation for Page 3 */
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: firework-burst 1.5s ease-out infinite;
+}
+
+@keyframes firework-burst {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+/* Page Transition Effects */
+.page.slide-out-left {
+    transform: scale(0.8) rotateY(-90deg);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1;
+}
+
+.page.slide-in-right {
+    transform: scale(1) rotateY(0deg);
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+}
+
+/* Ensure pages don't overlap */
+.page:not(.active) {
+    visibility: hidden;
+    z-index: 1;
+}
+
+/* Different transition effects for each page */
+
+/* Page 1 to 2: Zoom In Bounce */
+.page.zoom-in-bounce {
+    animation: zoomInBounce 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes zoomInBounce {
+    0% {
+        transform: scale(0.3) rotate(-10deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.05) rotate(5deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* Page 2 to 3: Slide Up Fast */
+.page.slide-up-fast {
+    animation: slideUpFast 0.4s ease-out;
+}
+
+@keyframes slideUpFast {
+    0% {
+        transform: translateY(100%) scale(0.9);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Page 3 to 4: Flip In */
+.page.flip-in {
+    animation: flipIn 0.6s ease-in-out;
+}
+
+@keyframes flipIn {
+    0% {
+        transform: rotateX(-90deg) scale(0.8);
+        opacity: 0;
+    }
+    50% {
+        transform: rotateX(-45deg) scale(0.9);
+        opacity: 0.5;
+    }
+    100% {
+        transform: rotateX(0deg) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Page 4 to 5: Spiral In */
+.page.spiral-in {
+    animation: spiralIn 0.7s ease-out;
+}
+
+@keyframes spiralIn {
+    0% {
+        transform: rotate(180deg) scale(0.1);
+        opacity: 0;
+    }
+    50% {
+        transform: rotate(90deg) scale(0.6);
+        opacity: 0.7;
+    }
+    100% {
+        transform: rotate(0deg) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Page 5 restart: Heart Burst */
+.page.heart-burst {
+    animation: heartBurst 0.8s ease-out;
+}
+
+@keyframes heartBurst {
+    0% {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+        filter: hue-rotate(0deg);
+    }
+    50% {
+        transform: scale(1.2) rotate(-90deg);
+        opacity: 0.8;
+        filter: hue-rotate(180deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+        filter: hue-rotate(360deg);
+    }
+}
+
+/* Additional Animation Classes */
+.fade-in {
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.zoom-in {
+    animation: zoomIn 0.8s ease-out;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Text Hover Effects */
+h1, h2, h3, p, .main-title, .page-title, .celebration-title, .cake-title, .final-title, .custom-message, .heartfelt-message, .signature, .cake-text, .celebration-text {
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+h1:hover, h2:hover, h3:hover, p:hover, .main-title:hover, .page-title:hover, .celebration-title:hover, .cake-title:hover, .final-title:hover, .custom-message:hover, .heartfelt-message:hover, .signature:hover, .cake-text:hover, .celebration-text:hover {
+    transform: scale(1.05);
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 30px rgba(142, 68, 173, 0.5);
+    color: #ff6b9d;
+}
+
+/* Mouse Flower Stars Effect */
+.flower-star {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 1.2rem;
+    animation: flowerStarFloat 2s ease-out forwards;
+}
+
+@keyframes flowerStarFloat {
+    0% {
+        opacity: 1;
+        transform: scale(0) rotate(0deg);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.2) rotate(180deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.5) rotate(360deg) translateY(-50px);
+    }
+}
+
+/* Sparkle animation for existing sparkles */
+@keyframes sparkle {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1) rotate(180deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) rotate(360deg);
+    }
+}
+
+/* Responsive Design */
+
+/* Large Desktop (1200px and up) */
+@media (min-width: 1200px) {
+    .main-title, .celebration-title {
+        font-size: 5rem;
+    }
+
+    .page-title, .final-title {
+        font-size: 3.5rem;
+    }
+
+    .custom-message, .heartfelt-message {
+        font-size: 1.4rem;
+        max-width: 700px;
+    }
+
+    .signature {
+        font-size: 3rem;
+    }
+}
+
+/* Tablet Landscape (992px to 1199px) */
+@media (max-width: 1199px) and (min-width: 992px) {
+    .main-title, .celebration-title {
+        font-size: 4rem;
+    }
+
+    .page-title, .final-title {
+        font-size: 3rem;
+    }
+
+    .custom-message, .heartfelt-message {
+        font-size: 1.2rem;
+        max-width: 650px;
+    }
+}
+
+/* Tablet Portrait (768px to 991px) */
+@media (max-width: 991px) and (min-width: 768px) {
+    .main-title, .celebration-title {
+        font-size: 3.5rem;
+    }
+
+    .page-title, .final-title {
+        font-size: 2.8rem;
+    }
+
+    .custom-message, .heartfelt-message {
+        font-size: 1.1rem;
+        padding: 0 1.5rem;
+        max-width: 600px;
+    }
+
+    .signature {
+        font-size: 2.2rem;
+    }
+
+    .cake {
+        width: 180px;
+        height: 140px;
+    }
+
+    .layer1 { width: 170px; height: 55px; }
+    .layer2 { width: 130px; height: 45px; bottom: 45px; }
+    .layer3 { width: 90px; height: 35px; bottom: 80px; }
+
+    .character {
+        font-size: 2.5rem;
+    }
+
+    .next-btn, .restart-btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+}
+
+/* Mobile Landscape (576px to 767px) */
+@media (max-width: 767px) and (min-width: 576px) {
+    .main-title, .celebration-title {
+        font-size: 2.8rem;
+        line-height: 1.1;
+    }
+
+    .page-title, .final-title {
+        font-size: 2.2rem;
+    }
+
+    .custom-message, .heartfelt-message {
+        font-size: 1rem;
+        padding: 0 1rem;
+        max-width: 500px;
+        line-height: 1.5;
+    }
+
+    .signature {
+        font-size: 2rem;
+    }
+
+    .cake {
+        width: 160px;
+        height: 130px;
+    }
+
+    .layer1 { width: 150px; height: 50px; }
+    .layer2 { width: 120px; height: 42px; bottom: 42px; }
+    .layer3 { width: 85px; height: 32px; bottom: 75px; }
+
+    .character {
+        font-size: 2.2rem;
+    }
+
+    .next-btn, .restart-btn {
+        padding: 10px 20px;
+        font-size: 0.95rem;
+    }
+
+    .likes-section {
+        bottom: 20px;
+        right: 20px;
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    .heart-icon {
+        font-size: 1rem;
+    }
+}
+
+/* Mobile Portrait (up to 575px) */
+@media (max-width: 575px) {
+    .content {
+        padding: 0 1rem;
+    }
+
+    .main-title, .celebration-title {
+        font-size: 2.2rem;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+    }
+
+    .page-title, .final-title {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .custom-message, .heartfelt-message {
+        font-size: 0.9rem;
+        padding: 0 0.5rem;
+        max-width: 100%;
+        line-height: 1.4;
+        margin-bottom: 1.5rem;
+    }
+
+    .signature {
+        font-size: 1.6rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .cake-text, .celebration-text {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .cake {
+        width: 130px;
+        height: 110px;
+    }
+
+    .layer1 { width: 120px; height: 45px; }
+    .layer2 { width: 95px; height: 38px; bottom: 38px; }
+    .layer3 { width: 70px; height: 28px; bottom: 68px; }
+
+    .candle {
+        width: 8px;
+        height: 35px;
+    }
+
+    .flame {
+        width: 10px;
+        height: 12px;
+        top: -12px;
+    }
+
+    .character {
+        font-size: 1.8rem;
+    }
+
+    .next-btn, .restart-btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+        margin-top: 1rem;
+    }
+
+    .likes-section {
+        bottom: 15px;
+        right: 15px;
+        padding: 5px 10px;
+        font-size: 0.75rem;
+    }
+
+    .heart-icon {
+        font-size: 0.9rem;
+    }
+
+    /* Adjust character positions for mobile */
+    .char1 { top: 15%; left: 5%; }
+    .char2 { top: 25%; right: 8%; }
+    .char3 { bottom: 20%; left: 8%; }
+    .char4 { bottom: 30%; right: 12%; }
+
+    /* Reduce hover effects on mobile for better performance */
+    .flower-star {
+        font-size: 1rem;
+    }
+}
+
+/* Extra Small Mobile (up to 375px) */
+@media (max-width: 375px) {
+    .main-title, .celebration-title {
+        font-size: 1.8rem;
+    }
+
+    .page-title, .final-title {
+        font-size: 1.5rem;
+    }
+
+    .custom-message, .heartfelt-message {
+        font-size: 0.85rem;
+    }
+
+    .signature {
+        font-size: 1.4rem;
+    }
+
+    .cake {
+        width: 110px;
+        height: 95px;
+    }
+
+    .layer1 { width: 100px; height: 40px; }
+    .layer2 { width: 80px; height: 32px; bottom: 32px; }
+    .layer3 { width: 60px; height: 25px; bottom: 57px; }
+
+    .character {
+        font-size: 1.5rem;
+    }
+
+    .next-btn, .restart-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+    /* Disable hover effects on touch devices for better performance */
+    h1:hover, h2:hover, h3:hover, p:hover,
+    .main-title:hover, .page-title:hover, .celebration-title:hover,
+    .cake-title:hover, .final-title:hover, .custom-message:hover,
+    .heartfelt-message:hover, .signature:hover, .cake-text:hover,
+    .celebration-text:hover {
+        transform: none;
+        text-shadow: inherit;
+        color: inherit;
+    }
+
+    /* Larger touch targets for buttons */
+    .next-btn, .restart-btn {
+        min-height: 44px;
+        min-width: 120px;
+        padding: 12px 20px;
+    }
+
+    .heart-icon {
+        min-height: 44px;
+        min-width: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Reduce mouse flower stars on touch devices */
+    .flower-star {
+        display: none;
+    }
+}
+
+/* Landscape Orientation Adjustments */
+@media (orientation: landscape) and (max-height: 500px) {
+    .main-title, .celebration-title {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .page-title, .final-title {
+        font-size: 1.6rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .custom-message, .heartfelt-message {
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+    }
+
+    .signature {
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+    }
+
+    .cake {
+        width: 100px;
+        height: 85px;
+    }
+
+    .layer1 { width: 90px; height: 35px; }
+    .layer2 { width: 70px; height: 28px; bottom: 28px; }
+    .layer3 { width: 50px; height: 22px; bottom: 50px; }
+
+    .character {
+        font-size: 1.2rem;
+    }
+
+    .next-btn, .restart-btn {
+        padding: 6px 15px;
+        font-size: 0.8rem;
+    }
+}
+
+/* High DPI Display Optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .main-title, .celebration-title, .page-title, .final-title {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .flower-star {
+        display: none;
+    }
+}
+
+/* Dark Mode Support (if user prefers) */
+@media (prefers-color-scheme: dark) {
+    /* Keep the colorful birthday theme regardless of dark mode preference */
+    /* This ensures the birthday celebration remains vibrant */
+}
